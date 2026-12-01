@@ -1,5 +1,9 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y"],
-  "categories": { "correctness": "error" }
+  "jsPlugins": ["./tooling/no-comments-lint.ts"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "tulipfarm/no-comments": "error"
+  }
 }

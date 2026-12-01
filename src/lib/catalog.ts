@@ -85,7 +85,6 @@ const root = resolve(process.cwd());
 const schemaUrl = 'https://tulipfarm.ai/schemas/system-package.v1.json';
 const readOnlyAgentTools = new Set<unknown>(['schema.inspect', 'rows.list', 'rows.get', 'rows.summarize']);
 const workflowTriggers = new Set<unknown>(['manual', 'row', 'record']);
-// Workflows only change rows inside the package's own tables or ask a person; nothing leaves the workspace.
 const workflowSteps = new Set<unknown>(['human', 'agent', 'condition', 'create-row', 'update-row']);
 const hash = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 function assert(condition: unknown, message: string): asserts condition {
@@ -506,7 +505,6 @@ function newer(a: CatalogEntry, b: CatalogEntry) {
     if ((x[index] ?? 0) !== (y[index] ?? 0)) return (x[index] ?? 0) > (y[index] ?? 0);
   return false;
 }
-// Each package has one page, showing its newest version; versioned JSON stays at /packages/<slug>/<version>/package.json.
 export function latestEntries(entries: CatalogEntry[]): CatalogEntry[] {
   const latest = new Map<string, CatalogEntry>();
   for (const entry of entries) {
@@ -515,7 +513,6 @@ export function latestEntries(entries: CatalogEntry[]): CatalogEntry[] {
   }
   return [...latest.values()];
 }
-// Closest packages first: same category, then curated links, then shared tags.
 export function relatedEntries(entry: CatalogEntry, entries: CatalogEntry[], curated: string[], count = 4) {
   const score = (item: CatalogEntry) =>
     (item.category === entry.category ? 10 : 0) +
