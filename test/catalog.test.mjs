@@ -29,8 +29,6 @@ test('public feed and version endpoints preserve the validated source bytes', as
 });
 
 test('catalog feed keeps the versioned page links that TulipFarm apps validate', async () => {
-  // Deployed TulipFarm apps (hosted and self-hosted) reject the whole feed unless every
-  // entry's page resolves to /packages/<name>/<version>/ and url to that plus package.json.
   const feed = JSON.parse(await built('catalog.json'));
   const catalogUrl = `${origin}/catalog.json`;
   for (const item of feed.packages) {

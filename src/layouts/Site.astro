@@ -91,9 +91,7 @@ const imageUrl = absoluteUrl(image);
           apply();
           try {
             localStorage.setItem(storageKey, preference);
-          } catch {
-            // The current page still switches when browser storage is blocked.
-          }
+          } catch {}
         });
       })();
     </script>

@@ -14,6 +14,10 @@
 4. **Approval before hosting/install changes.** Do not configure hosting or enable live
    installation without explicit approval. Show UI behavior to the maintainer before adding or
    changing behavior tests.
+5. **No code comments.** Non-directive comments (including JSDoc) are banned by the
+   `tulipfarm/no-comments` Oxlint rule (`tooling/no-comments-lint.ts`, ratcheted via
+   `tooling/comment-ratchet.json`). Preserve only compiler/linter directives and shebangs. Record
+   genuinely non-obvious architectural decisions in `docs/adr/`.
 
 ## Repository Layout
 
