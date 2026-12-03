@@ -27,7 +27,7 @@
 | `catalog/`  | Package catalog metadata                                 |
 | `src/`      | Astro catalog site (`@tulipfarm/sprout`, Tailwind CSS 4) |
 | `scripts/`  | `validate-packages.ts` schema validator                  |
-| `test/`     | Node test suite (`test/*.test.mjs`)                      |
+| `test/`     | Node test suite (`test/*.test.ts`)                       |
 
 ## Commands & Verification
 
@@ -40,7 +40,7 @@ pnpm validate:packages   # validate package JSON files against schema
 pnpm format              # format with Oxfmt
 pnpm lint                # Oxfmt check + Oxlint (--deny-warnings)
 pnpm check               # astro check
-pnpm test                # run test/*.test.mjs
+pnpm test                # run test/*.test.ts
 pnpm build               # validate packages and build Astro catalog
 ```
 

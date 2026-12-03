@@ -25,5 +25,5 @@ canonical `/packages/:slug/` detail page.
 - Existing deployed TulipFarm apps continue to accept `catalog.json` without breaking.
 - Human visitors and crawlers following a versioned `page` URL land on the canonical unversioned
   detail page via a `301` redirect.
-- `test/catalog.test.mjs` enforces both the versioned feed contract and the `public/_redirects`
+- `test/catalog.test.ts` enforces both the versioned feed contract and the `public/_redirects`
   redirect rule.
