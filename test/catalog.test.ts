@@ -12,12 +12,14 @@ const execute = promisify(execFile);
 const root = process.cwd();
 const origin = 'https://packages.tulipfarm.ai';
 const entries = await loadCatalog();
-const built = path => readFile(resolve(root, 'dist', path.replace(/^\//, '')), 'utf8');
+const built = (path: string) => readFile(resolve(root, 'dist', path.replace(/^\//, '')), 'utf8');
 const indexable =
   process.env.SITE_INDEXING === 'true' && (!process.env.CF_PAGES_BRANCH || process.env.CF_PAGES_BRANCH === 'main');
 
 test('public feed and version endpoints preserve the validated source bytes', async () => {
-  const feed = JSON.parse(await built('catalog.json'));
+  const feed = JSON.parse(await built('catalog.json')) as {
+    packages: Array<{ name: string; version: string; title: string; url: string; page: string }>;
+  };
   assert.equal(feed.packages.length, entries.length);
   for (const entry of entries) {
     const item = feed.packages.find(candidate => candidate.name === entry.slug && candidate.version === entry.version);
@@ -47,7 +49,9 @@ test('details expose real resource groups and exact package chat links without J
       match[2].includes('Install to workspace'),
     );
     assert.ok(anchor, entry.slug);
-    const destination = new URL(anchor[1].match(/href="([^"]+)"/)[1].replaceAll('&amp;', '&'));
+    const hrefMatch = anchor[1].match(/href="([^"]+)"/);
+    assert.ok(hrefMatch, entry.slug);
+    const destination = new URL(hrefMatch[1].replaceAll('&amp;', '&'));
     assert.equal(destination.origin, 'https://app.tulipfarm.ai');
     assert.equal(destination.pathname, '/_chat');
     assert.deepEqual(Object.fromEntries(destination.searchParams), {
@@ -112,20 +116,24 @@ test('theme preferences override the OS with explicit Sprout markers and follow 
   assert.ok(script);
   for (const osDark of [false, true]) {
     for (const stored of [null, 'light', 'dark']) {
-      const classes = new Set();
-      const media = {
+      const classes = new Set<string>();
+      const media: {
+        matches: boolean;
+        change?: () => void;
+        addEventListener: (_event: string, listener: () => void) => void;
+      } = {
         matches: osDark,
-        addEventListener: (_, listener) => {
+        addEventListener: (_event, listener) => {
           media.change = listener;
         },
       };
-      const events = {};
-      let preference = stored;
+      const events: Record<string, (event: unknown) => void> = {};
+      let preference: string | null = stored;
       const root = {
         dataset: {},
         classList: {
-          toggle: (name, enabled) => (enabled ? classes.add(name) : classes.delete(name)),
-          contains: name => classes.has(name),
+          toggle: (name: string, enabled: boolean) => (enabled ? classes.add(name) : classes.delete(name)),
+          contains: (name: string) => classes.has(name),
         },
       };
       class Toggle {
@@ -136,32 +144,32 @@ test('theme preferences override the OS with explicit Sprout markers and follow 
       runInNewContext(script, {
         document: {
           documentElement: root,
-          addEventListener: (name, listener) => {
+          addEventListener: (name: string, listener: (event: unknown) => void) => {
             events[name] = listener;
           },
         },
         window: {
-          addEventListener: (name, listener) => {
+          addEventListener: (name: string, listener: (event: unknown) => void) => {
             events[name] = listener;
           },
         },
         matchMedia: () => media,
         localStorage: {
           getItem: () => preference,
-          setItem: (_, value) => {
+          setItem: (_key: string, value: string) => {
             preference = value;
           },
         },
         Element: Toggle,
       });
-      const assertTheme = dark => assert.deepEqual([...classes], [dark ? 'dark' : 'light']);
+      const assertTheme = (dark: boolean) => assert.deepEqual([...classes], [dark ? 'dark' : 'light']);
       const initialDark = stored ? stored === 'dark' : osDark;
       assertTheme(initialDark);
       events.click({ target: new Toggle() });
       assertTheme(!initialDark);
       assert.equal(preference, initialDark ? 'light' : 'dark');
       media.matches = !osDark;
-      media.change();
+      media.change?.();
       assertTheme(!initialDark);
       events.storage({ key: 'tulipfarm-theme', newValue: 'light' });
       assertTheme(false);
@@ -172,7 +180,7 @@ test('theme preferences override the OS with explicit Sprout markers and follow 
 });
 
 test('catalog rejects invalid identities, references, asset bytes and schema pins', async () => {
-  const cases = [
+  const cases: Array<[string, (data: any) => void, RegExp]> = [
     ['catalog/catalog.json', data => data.push(data[0]), /Duplicate package identities/],
     [
       'packages/leave-management/1.0.0/package.json',
@@ -222,8 +230,8 @@ test('catalog rejects invalid identities, references, asset bytes and schema pin
       await writeFile(file, JSON.stringify(data));
       await assert.rejects(
         execute(process.execPath, [join(root, 'scripts/validate-packages.ts')], { cwd: fixture }),
-        error => {
-          assert.match(error.stderr, message);
+        (error: Error & { stderr?: string }) => {
+          assert.match(error.stderr ?? '', message);
           return true;
         },
       );

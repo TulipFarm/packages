@@ -24,7 +24,7 @@ test('tulipfarm/no-comments bans comments, preserves directives, and enforces ra
     const configPath = path.join(directory, '.oxlintrc.json');
     await writeFile(configPath, JSON.stringify(config));
 
-    const cases = [
+    const cases: Array<[string, string, number, string?]> = [
       ['clean.ts', 'export const x = 1;\n', 0],
       ['shebang.ts', '#!/usr/bin/env node\nexport const x = 1;\n', 0],
       [
