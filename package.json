@@ -12,7 +12,7 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "pnpm validate:packages && astro build",
-    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.ts",
     "preview": "astro preview",
     "validate:packages": "node scripts/validate-packages.ts",
     "format": "oxfmt",
