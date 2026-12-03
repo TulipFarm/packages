@@ -127,3 +127,24 @@ catalog validation run before every static build.
 ## License
 
 [MIT](LICENSE), covering this website and the package definitions.
+
+---
+
+## More from TulipFarm
+
+<p align="center">
+  <a href="https://tulipfarm.ai">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://tulipfarm.ai/banners/tulipfarm-readme-footer-dark.svg" />
+      <img src="https://tulipfarm.ai/banners/tulipfarm-readme-footer.svg" alt="TulipFarm — Build and run business operations with agents" width="100%" />
+    </picture>
+  </a>
+</p>
+
+| Project                                                 | Description                                                                               |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [**TulipFarm**](https://github.com/TulipFarm/tulipfarm) | Open-source workspace for business operations with agents, records, knowledge & workflows |
+| [**Huntsman**](https://github.com/TulipFarm/huntsman)   | Self-hosted Go + Lightpanda web scraper with Firecrawl-compatible API & MCP server        |
+| [**Keep**](https://github.com/TulipFarm/keep)           | Open-source memory and knowledge server for AI agents, written in Rust                    |
+| [**Spawnbox**](https://github.com/TulipFarm/spawnbox)   | Self-hosted microVM sandboxes (Firecracker & gVisor) for AI agents, written in Rust       |
+| [**Sprõut**](https://github.com/TulipFarm/sprout)       | Accessible React 19 + Base UI + Tailwind CSS 4 component library                          |
