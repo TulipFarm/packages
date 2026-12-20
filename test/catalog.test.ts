@@ -14,6 +14,37 @@ const root = process.cwd();
 const origin = 'https://packages.tulipfarm.ai';
 const entries = await loadCatalog();
 const latest = latestEntries(entries);
+test('Sales Assistant gates the only draft write on the human decision for the triggering lead', () => {
+  const entry = entries.find(item => item.slug === 'sales-assistant' && item.version === '1.0.0');
+  assert.ok(entry);
+  const resources = entry.document.resources;
+  const leads = resources
+    .filter(item => item.kind === 'seed-row')
+    .map(item => item.values as Record<string, { value: string }>);
+  assert.equal(leads.length, 3);
+  assert.deepEqual(
+    leads.filter(row => row['follow-up'].value < '2026-12-20').map(row => row.name.value),
+    ['Kavya Chaturvedi'],
+  );
+  assert.ok(leads.every(row => !row.draft));
+  const workflows = resources.filter(item => item.kind === 'workflow');
+  assert.equal(workflows.length, 1);
+  const [review, gate, save, ...rest] = workflows[0].steps as Record<string, unknown>[];
+  assert.equal(rest.length, 0);
+  assert.equal(review.kind, 'human');
+  assert.equal(gate.kind, 'condition');
+  assert.deepEqual(gate.when, {
+    left: { kind: 'step', step: review.id, path: ['approved'] },
+    op: 'eq',
+    right: { kind: 'literal', value: true },
+  });
+  assert.deepEqual(gate.ifMet, [save.id]);
+  assert.deepEqual(gate.otherwise, []);
+  assert.equal(save.kind, 'update-row');
+  assert.deepEqual(save.row, { kind: 'input', path: [] });
+  assert.deepEqual(save.fields, [{ field: 'draft', value: { kind: 'step', step: review.id, path: ['comment'] } }]);
+});
+
 const built = (path: string) => readFile(resolve(root, 'dist', path.replace(/^\//, '')), 'utf8');
 const indexable =
   process.env.SITE_INDEXING === 'true' && (!process.env.CF_PAGES_BRANCH || process.env.CF_PAGES_BRANCH === 'main');

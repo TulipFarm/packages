@@ -45,6 +45,29 @@
     ],
     "related": ["sales-crm", "product-backlog"]
   },
+  "sales-assistant": {
+    "title": "Sales Assistant",
+    "description": "Find leads overdue for a follow-up. Review a suggested message and approve saving it as a draft. No email is sent.",
+    "introduction": "Try Sales Assistant with three fictional leads. Only Kavya Chaturvedi at Northstar is overdue on December 20, 2026. She asked about pricing for 25 seats.",
+    "audience": "For sales teams who want to review follow-ups before saving them in Leads.",
+    "steps": [
+      "Install the package from chat. Have a workflow manager activate the saved Review sales draft workflow with the designated sponsor.",
+      "Start a Sales Assistant task with this prompt: “As of December 20, 2026, which leads are overdue for a follow-up? Suggest a short message for each based on the notes.”",
+      "As the sponsor, tick Request review on Kavya’s row in Leads. In the workflow run, paste the suggestion into Decision or comment and edit it. Check the lead and make sure Draft is empty before choosing Approve request."
+    ],
+    "limitations": "The assistant can only read Leads. You transfer the message to the workflow yourself. Approval saves the comment, replacing any existing Draft. The workflow does not check dates or prevent people with row editing rights from editing Draft directly.",
+    "questions": [
+      {
+        "question": "Can I approve the suggestion in chat?",
+        "answer": "No. The task suggests text. Only Approve request in the workflow authorizes the workflow to save it."
+      },
+      {
+        "question": "What if I decline?",
+        "answer": "Draft stays unchanged. Clear Request review and tick it again to start a new review. Neither choice sends email."
+      }
+    ],
+    "related": ["sales-crm", "lead-qualification"]
+  },
   "sales-crm": {
     "title": "Sales CRM Package",
     "description": "Explore an open-source sales CRM package with accounts, opportunities and activity records, plus a read-only deal assistant and a manual review workflow.",
