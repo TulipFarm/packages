@@ -33,6 +33,17 @@
     ]
   },
   {
+    "slug": "support-desk",
+    "version": "1.1.0",
+    "category": "Support & success",
+    "tags": ["tickets", "triage", "customer-support"],
+    "useCases": [
+      "Triage new inbound ticket records",
+      "Assign accountable handoffs for support exceptions",
+      "Check resolution against the case, sent history and payment ledger"
+    ]
+  },
+  {
     "slug": "leave-management",
     "version": "1.0.0",
     "category": "People & HR",
