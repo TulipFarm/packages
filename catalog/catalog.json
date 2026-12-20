@@ -66,6 +66,17 @@
     ]
   },
   {
+    "slug": "employee-onboarding",
+    "version": "1.0.0",
+    "category": "People & HR",
+    "tags": ["onboarding", "hires", "readiness"],
+    "useCases": [
+      "Plan first-day checks for an accepted offer",
+      "Distinguish approved access from access that works",
+      "Identify missing evidence for equipment, finance setup and orientation"
+    ]
+  },
+  {
     "slug": "leave-management",
     "version": "1.0.0",
     "category": "People & HR",
