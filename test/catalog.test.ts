@@ -14,6 +14,30 @@ const root = process.cwd();
 const origin = 'https://packages.tulipfarm.ai';
 const entries = await loadCatalog();
 const latest = latestEntries(entries);
+test('Sales Assistant starts with read-only Leads access and no workflow', () => {
+  const entry = entries.find(item => item.slug === 'sales-assistant' && item.version === '1.0.0');
+  assert.ok(entry);
+  const resources = entry.document.resources;
+  const leads = resources
+    .filter(item => item.kind === 'seed-row')
+    .map(item => item.values as Record<string, { value: string }>);
+  assert.equal(leads.length, 3);
+  assert.deepEqual(
+    leads.filter(row => row['follow-up'].value < '2026-12-20').map(row => row.name.value),
+    ['Kavya Chaturvedi'],
+  );
+  assert.ok(leads.every(row => !row.draft));
+  assert.ok(!resources.some(item => item.kind === 'workflow'));
+  const assistant = resources.find(item => item.kind === 'agent');
+  assert.ok(assistant);
+  assert.deepEqual(assistant.scope, [
+    { table: { kind: 'resource', resourceKind: 'table', key: 'leads' }, permissions: ['table.row.read'] },
+  ]);
+  assert.deepEqual(assistant.limits, assistant.scope);
+  assert.ok(assistant.definition && 'tools' in assistant.definition);
+  assert.deepEqual(assistant.definition.tools, ['schema.inspect', 'rows.list']);
+});
+
 const built = (path: string) => readFile(resolve(root, 'dist', path.replace(/^\//, '')), 'utf8');
 const indexable =
   process.env.SITE_INDEXING === 'true' && (!process.env.CF_PAGES_BRANCH || process.env.CF_PAGES_BRANCH === 'main');

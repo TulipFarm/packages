@@ -45,6 +45,30 @@
     ],
     "related": ["sales-crm", "product-backlog"]
   },
+  "sales-assistant": {
+    "title": "Sales Assistant",
+    "description": "Find leads overdue for a follow-up. Review a suggested message and approve saving it as a draft. No email is sent.",
+    "introduction": "Try Sales Assistant with three fictional leads. Only Kavya Chaturvedi at Northstar is overdue on December 20, 2026. She asked about pricing for 25 seats.",
+    "audience": "For sales teams who want to review follow-ups before saving them in Leads.",
+    "steps": [
+      "Install in a sample workspace. Open Sales Assistant in chat and ask: “As of December 20, 2026, who is overdue in Leads?” The assistant starts with read-only access.",
+      "To try saving, have the owner edit Sales Assistant. Enable row updates for Leads in its access and limits, allow the rows.update tool and save. Use an account that can edit Leads.",
+      "In a direct chat with Sales Assistant, ask: “As of December 20, 2026, who is overdue in Leads? Draft a short follow-up and propose updating only their empty Draft field. Show the change for my approval before writing anything. Do not send email.”",
+      "Check that the review card changes only Kavya’s Draft and mentions pricing for 25 seats. Approve the change, then open Leads to verify it. Remove update access after the demo."
+    ],
+    "limitations": "Update permission covers the entire Leads table, not just Draft. This example explicitly requests review in chat. Other requests can write directly once updates are enabled. No email tool is included.",
+    "questions": [
+      {
+        "question": "Can I approve the suggestion in chat?",
+        "answer": "Yes, after the owner enables updates. Ask for review in direct chat. If there is no review card, check the row before continuing."
+      },
+      {
+        "question": "What if I decline?",
+        "answer": "Dismissing the proposed change leaves Draft unchanged. Ask again to request a new proposal."
+      }
+    ],
+    "related": ["sales-crm", "lead-qualification"]
+  },
   "sales-crm": {
     "title": "Sales CRM Package",
     "description": "Explore an open-source sales CRM package with accounts, opportunities and activity records, plus a read-only deal assistant and a manual review workflow.",
