@@ -44,6 +44,17 @@
     ]
   },
   {
+    "slug": "support-desk",
+    "version": "1.2.0",
+    "category": "Support & success",
+    "tags": ["tickets", "triage", "customer-support"],
+    "useCases": [
+      "Investigate opted-in inbound requests",
+      "Track finance decisions and permission handoffs",
+      "Reconcile the case, payment and sent response"
+    ]
+  },
+  {
     "slug": "leave-management",
     "version": "1.0.0",
     "category": "People & HR",
