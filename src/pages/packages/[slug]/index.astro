@@ -81,7 +81,7 @@ const source = `https://github.com/TulipFarm/packages/tree/main/packages/${entry
     <section class="package-band automation-band" aria-labelledby="automations-heading">
       <h2 id="automations-heading">What happens automatically</h2>
       <p class="section-lede">
-        These run inside your workspace. Nothing is sent anywhere else, and people make every decision.
+        These workflows are saved, not activated. After you enable them, they run inside your workspace.
       </p>
       <ol class="automation-list">
         {entry.automations.map(item => (
@@ -99,8 +99,8 @@ const source = `https://github.com/TulipFarm/packages/tree/main/packages/${entry
         <p class="assistant-note">
           <ResourceIcon kind="agent" />
           <span>
-            <strong>{assistant.title}</strong> reads your records when you ask, cites the rows it relies on and suggests
-            next steps. It never changes data.
+            <strong>{assistant.title}</strong> reads permitted records, cites the rows it relies on and suggests next
+            steps. It never changes data.
           </span>
         </p>
       )}

@@ -69,24 +69,29 @@
     "related": ["marketing-content", "support-desk"]
   },
   "support-desk": {
-    "title": "Support Desk Package",
-    "description": "Explore an open-source support desk package with queues, tickets and notes, plus a read-only assistant for reply review. A Zendesk-style starting point.",
-    "introduction": "The support desk package brings support queues, tickets and ticket notes into TulipFarm. Each queue can carry scope and escalation guidance. Tickets record the problem, priority, status and next step so reviewers can see what still needs attention.",
-    "audience": "For support teams exploring a small, editable ticket-review system. Its Zendesk-style organization is a reference to the workflow, not an affiliation, integration or full replacement.",
+    "title": "Open-Source Support Desk Package",
+    "description": "Triage inbound tickets with opt-in automation, track named handoffs and independently review resolution evidence. No automatic replies or refunds.",
+    "introduction": "A read-only assistant reviews new inbound ticket records and suggests next steps. The ticket captures who owns the next action, what they are waiting for and when to escalate.",
+    "audience": "For support teams that want to track cases and review outcomes without replacing their inbox or payment tools.",
     "steps": [
-      "After installation, define support queues and their escalation guidance.",
-      "Add tickets with a requester alias, problem description, priority and next step. Link notes to the relevant ticket.",
-      "Use the manual review workflow to prepare triage or reply recommendations. A person checks the response and sends it through the appropriate channel."
+      "Set up queues and their escalation guidance. An authorized operator accepts sponsorship and activates each workflow explicitly.",
+      "Create an inbound ticket record with the original case, customer and thread, the policy revision and a named owner, next actor and backup. Use the same source event ID for redeliveries.",
+      "Record the specific permission, approval or reconciliation needed before work can continue. Keep the original owner until the next person acknowledges the handoff.",
+      "Request resolution review on a ready ticket with references to the resolved case and sent message. For refunds, also record the charge, amount, currency, finance approval and posted refund. A person checks the original records."
     ],
-    "limitations": "There is no inbox sync, SLA clock, customer portal or automatic sending. A note visibility label is stored data, not a customer-facing access-control system. The assistant cannot change tickets or contact customers.",
+    "limitations": "No inbox sync, outbound messaging or payment integration is included. The workflows do not close cases or retry external actions. The review records a human verdict; a reference alone is not proof.",
     "questions": [
       {
-        "question": "Is this a Zendesk integration or replacement?",
-        "answer": "No. This is an independent Zendesk-style starting point for organizing queues, tickets and notes in TulipFarm. It does not import from or sync with Zendesk."
+        "question": "Is triage on by default?",
+        "answer": "No. Installation saves the workflow without enabling it. New inbound ticket records trigger triage only after explicit activation."
       },
       {
-        "question": "Does the support assistant send customer replies?",
-        "answer": "No. It prepares read-only recommendations for human review. A person must approve and send any reply through a separate support channel."
+        "question": "Can the support assistant send replies or issue refunds?",
+        "answer": "No. The assistant is read-only. Authorized people handle replies and payments in separate tools."
+      },
+      {
+        "question": "What counts as resolution evidence?",
+        "answer": "Check the resolved case and one final sent message for the original case, customer and thread. For a refund, check the original approval and a matching posted ledger entry. A draft does not count as sent."
       }
     ],
     "related": ["sales-crm", "product-backlog"]

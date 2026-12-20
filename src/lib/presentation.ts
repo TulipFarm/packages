@@ -23,8 +23,7 @@ const presentations: Record<string, TemplatePresentation> = {
     layout: 'board',
   },
   'support-desk': {
-    outcome: 'Organize support tickets and prepare replies for review.',
-    brand: 'zendesk',
+    outcome: 'Triage new tickets. Verify what happened.',
     table: 'tickets',
     layout: 'records',
   },

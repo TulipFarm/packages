@@ -1,17 +1,19 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { promisify } from 'node:util';
 import { runInNewContext } from 'node:vm';
-import { loadCatalog } from '../src/lib/catalog.ts';
+import { latestEntries, loadCatalog } from '../src/lib/catalog.ts';
 
 const execute = promisify(execFile);
 const root = process.cwd();
 const origin = 'https://packages.tulipfarm.ai';
 const entries = await loadCatalog();
+const latest = latestEntries(entries);
 const built = (path: string) => readFile(resolve(root, 'dist', path.replace(/^\//, '')), 'utf8');
 const indexable =
   process.env.SITE_INDEXING === 'true' && (!process.env.CF_PAGES_BRANCH || process.env.CF_PAGES_BRANCH === 'main');
@@ -43,7 +45,7 @@ test('catalog feed keeps the versioned page links that TulipFarm apps validate',
 });
 
 test('details expose real resource groups and exact package chat links without JavaScript', async () => {
-  for (const entry of entries) {
+  for (const entry of latest) {
     const html = await built(`${entry.detailPath}index.html`);
     const anchor = [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].find(match =>
       match[2].includes('Install to workspace'),
@@ -72,7 +74,7 @@ test('details expose real resource groups and exact package chat links without J
 test('canonical metadata, structured data and social images exist for every public page', async () => {
   const titles = new Set();
   const descriptions = new Set();
-  for (const path of ['/', ...entries.map(entry => entry.detailPath)]) {
+  for (const path of ['/', ...latest.map(entry => entry.detailPath)]) {
     const html = await built(`${path}index.html`);
     assert.ok(html.includes(`<link rel="canonical" href="${origin}${path}"`), path);
     assert.match(html, /name="twitter:card" content="summary_large_image"/);
@@ -90,14 +92,73 @@ test('canonical metadata, structured data and social images exist for every publ
     assert.equal(bytes.readUInt32BE(16), 1200);
     assert.equal(bytes.readUInt32BE(20), 630);
   }
-  assert.equal(titles.size, entries.length + 1);
-  assert.equal(descriptions.size, entries.length + 1);
+  assert.equal(titles.size, latest.length + 1);
+  assert.equal(descriptions.size, latest.length + 1);
   const sitemap = await built('sitemap.xml');
-  assert.equal([...sitemap.matchAll(/<loc>/g)].length, indexable ? entries.length + 1 : 0);
+  assert.equal([...sitemap.matchAll(/<loc>/g)].length, indexable ? latest.length + 1 : 0);
   assert.match(await built('robots.txt'), indexable ? /Allow: \// : /Disallow: \//);
   const missing = await built('404.html');
   assert.match(missing, /name="robots" content="noindex, follow"/);
   assert.doesNotMatch(missing, /rel="canonical"/);
+});
+
+test('support desk keeps the published starter and adds opt-in triage and resolution review', async () => {
+  const original = entries.find(entry => entry.slug === 'support-desk' && entry.version === '1.0.0');
+  assert.ok(original);
+  assert.equal(
+    createHash('sha256').update(original.raw).digest('hex'),
+    'cc0b6187ec76a31a2154ab233299462d032a58a64c08bc0ecda4df825c4be608',
+  );
+  const current = latest.find(entry => entry.slug === 'support-desk');
+  assert.equal(current?.version, '1.1.0');
+  const workflows = current.document.resources.filter(resource => resource.kind === 'workflow');
+  assert.ok(workflows.every(workflow => workflow.requestedState === 'saved' && workflow.sponsor === null));
+  const rowSteps = (event: string) => {
+    const workflow = workflows.find(resource => {
+      const trigger = resource.trigger as { kind: string; event: string };
+      return trigger.kind === 'row' && trigger.event === event;
+    });
+    assert.ok(workflow, event);
+    const steps = workflow.steps as Array<{
+      id: string;
+      kind: string;
+      when?: { left: { path: [string, { field: string }] }; op: string };
+      ifMet: string[];
+      otherwise: string[];
+      fields?: { value: { option: string } }[];
+    }>;
+    const fields =
+      event === 'created'
+        ? ['owner', 'executor', 'next-actor', 'backup', 'checkpoint']
+        : [
+            'case-result-ref',
+            'sent-message-ref',
+            'charge-ref',
+            'refund-minor-units',
+            'refund-currency',
+            'refund-approval-ref',
+            'refund-ledger-ref',
+          ];
+    let next = event === 'created' ? 'ready' : 'review_refund';
+    for (const field of fields.reverse()) {
+      const gate = steps.find(step => step.when?.op === 'not-empty' && step.when.left.path[1].field === field);
+      assert.ok(gate, field);
+      if (event === 'created') assert.deepEqual(gate.ifMet, [next]);
+      next = gate.id;
+      const fallback = steps.find(step => step.id === gate.otherwise[0]);
+      assert.ok(fallback && steps.filter(step => step.otherwise?.includes(fallback.id)).length === 1);
+      if (event === 'created') assert.equal(fallback.fields?.[0]?.value.option, 'blocked');
+      else assert.equal(fallback.kind, 'human');
+    }
+    if (event === 'created') assert.deepEqual(steps.find(step => step.id === 'route_routine')?.ifMet, [next]);
+    return (workflow.steps as Array<{ kind: string }>).map(step => step.kind);
+  };
+  const triage = rowSteps('created');
+  assert.ok(triage.includes('agent') && triage.includes('update-row'));
+  const review = rowSteps('updated');
+  assert.ok(review.includes('human') && review.every(kind => kind === 'condition' || kind === 'human'));
+  const html = await built('packages/support-desk/index.html');
+  assert.match(html, /A draft does not count as sent/);
 });
 
 test('deployment includes public JSON CORS and preview noindex headers', async () => {
