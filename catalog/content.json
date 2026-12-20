@@ -51,19 +51,20 @@
     "introduction": "Try Sales Assistant with three fictional leads. Only Kavya Chaturvedi at Northstar is overdue on December 20, 2026. She asked about pricing for 25 seats.",
     "audience": "For sales teams who want to review follow-ups before saving them in Leads.",
     "steps": [
-      "Install the package from chat. Have a workflow manager activate the saved Review sales draft workflow with the designated sponsor.",
-      "Start a Sales Assistant task with this prompt: “As of December 20, 2026, which leads are overdue for a follow-up? Suggest a short message for each based on the notes.”",
-      "As the sponsor, tick Request review on Kavya’s row in Leads. In the workflow run, paste the suggestion into Decision or comment and edit it. Check the lead and make sure Draft is empty before choosing Approve request."
+      "Install in a sample workspace. Open Sales Assistant in chat and ask: “As of December 20, 2026, who is overdue in Leads?” The assistant starts with read-only access.",
+      "To try saving, have the owner edit Sales Assistant. Enable row updates for Leads in its access and limits, allow the rows.update tool and save. Use an account that can edit Leads.",
+      "In a direct chat with Sales Assistant, ask: “As of December 20, 2026, who is overdue in Leads? Draft a short follow-up and propose updating only their empty Draft field. Show the change for my approval before writing anything. Do not send email.”",
+      "Check that the review card changes only Kavya’s Draft and mentions pricing for 25 seats. Approve the change, then open Leads to verify it. Remove update access after the demo."
     ],
-    "limitations": "The assistant can only read Leads. You transfer the message to the workflow yourself. Approval saves the comment, replacing any existing Draft. The workflow does not check dates or prevent people with row editing rights from editing Draft directly.",
+    "limitations": "Update permission covers the entire Leads table, not just Draft. This example explicitly requests review in chat. Other requests can write directly once updates are enabled. No email tool is included.",
     "questions": [
       {
         "question": "Can I approve the suggestion in chat?",
-        "answer": "No. The task suggests text. Only Approve request in the workflow authorizes the workflow to save it."
+        "answer": "Yes, after the owner enables updates. Ask for review in direct chat. If there is no review card, check the row before continuing."
       },
       {
         "question": "What if I decline?",
-        "answer": "Draft stays unchanged. Clear Request review and tick it again to start a new review. Neither choice sends email."
+        "answer": "Dismissing the proposed change leaves Draft unchanged. Ask again to request a new proposal."
       }
     ],
     "related": ["sales-crm", "lead-qualification"]

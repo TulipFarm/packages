@@ -14,7 +14,7 @@ const root = process.cwd();
 const origin = 'https://packages.tulipfarm.ai';
 const entries = await loadCatalog();
 const latest = latestEntries(entries);
-test('Sales Assistant gates the only draft write on the human decision for the triggering lead', () => {
+test('Sales Assistant starts with read-only Leads access and no workflow', () => {
   const entry = entries.find(item => item.slug === 'sales-assistant' && item.version === '1.0.0');
   assert.ok(entry);
   const resources = entry.document.resources;
@@ -27,22 +27,15 @@ test('Sales Assistant gates the only draft write on the human decision for the t
     ['Kavya Chaturvedi'],
   );
   assert.ok(leads.every(row => !row.draft));
-  const workflows = resources.filter(item => item.kind === 'workflow');
-  assert.equal(workflows.length, 1);
-  const [review, gate, save, ...rest] = workflows[0].steps as Record<string, unknown>[];
-  assert.equal(rest.length, 0);
-  assert.equal(review.kind, 'human');
-  assert.equal(gate.kind, 'condition');
-  assert.deepEqual(gate.when, {
-    left: { kind: 'step', step: review.id, path: ['approved'] },
-    op: 'eq',
-    right: { kind: 'literal', value: true },
-  });
-  assert.deepEqual(gate.ifMet, [save.id]);
-  assert.deepEqual(gate.otherwise, []);
-  assert.equal(save.kind, 'update-row');
-  assert.deepEqual(save.row, { kind: 'input', path: [] });
-  assert.deepEqual(save.fields, [{ field: 'draft', value: { kind: 'step', step: review.id, path: ['comment'] } }]);
+  assert.ok(!resources.some(item => item.kind === 'workflow'));
+  const assistant = resources.find(item => item.kind === 'agent');
+  assert.ok(assistant);
+  assert.deepEqual(assistant.scope, [
+    { table: { kind: 'resource', resourceKind: 'table', key: 'leads' }, permissions: ['table.row.read'] },
+  ]);
+  assert.deepEqual(assistant.limits, assistant.scope);
+  assert.ok(assistant.definition && 'tools' in assistant.definition);
+  assert.deepEqual(assistant.definition.tools, ['schema.inspect', 'rows.list']);
 });
 
 const built = (path: string) => readFile(resolve(root, 'dist', path.replace(/^\//, '')), 'utf8');
