@@ -134,7 +134,25 @@ test('support desk keeps the published starter and adds opt-in triage and resolu
     'cc0b6187ec76a31a2154ab233299462d032a58a64c08bc0ecda4df825c4be608',
   );
   const current = latest.find(entry => entry.slug === 'support-desk');
-  assert.equal(current?.version, '1.1.0');
+  const previous = entries.find(entry => entry.slug === 'support-desk' && entry.version === '1.1.0');
+  assert.ok(previous);
+  assert.equal(
+    createHash('sha256').update(previous.raw).digest('hex'),
+    '4941b58e77eca4e3688f2cb20886596c8e2db49005a71b43280c683fa2caadac',
+  );
+  assert.equal(current?.version, '1.2.0');
+  const intake = current.document.resources.find(resource => resource.key === 'support-desk-triage');
+  assert.ok(intake && intake.kind === 'workflow');
+  const steps = intake.steps as Array<{
+    id: string;
+    kind: string;
+    when?: { left: { path: unknown[] } };
+    ifMet?: string[];
+  }>;
+  const gate = steps.find(
+    step => step.when?.left.path[1] && JSON.stringify(step.when.left.path[1]) === '{"field":"fulfillment-enabled"}',
+  );
+  assert.ok(gate && steps.some(step => step.kind === 'agent' && gate.ifMet?.includes(step.id)));
   const workflows = current.document.resources.filter(resource => resource.kind === 'workflow');
   assert.ok(workflows.every(workflow => workflow.requestedState === 'saved' && workflow.sponsor === null));
   const rowSteps = (event: string) => {

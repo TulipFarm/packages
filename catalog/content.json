@@ -99,7 +99,7 @@
     "audience": "For support teams that want to track cases and review outcomes without replacing their inbox or payment tools.",
     "steps": [
       "Set up queues and their escalation guidance. An authorized operator accepts sponsorship and activates each workflow explicitly.",
-      "Create an inbound ticket record with the original case, customer and thread, the policy revision and a named owner, next actor and backup. Use the same source event ID for redeliveries.",
+      "Create an inbound ticket with the original case, customer, thread, policy revision, owner, next actor and backup. Select the request type and turn on Investigate for fulfillment to request investigation. Reuse the source event ID for redeliveries.",
       "Record the specific permission, approval or reconciliation needed before work can continue. Keep the original owner until the next person acknowledges the handoff.",
       "Request resolution review on a ready ticket with references to the resolved case and sent message. For refunds, also record the charge, amount, currency, finance approval and posted refund. A person checks the original records."
     ],
