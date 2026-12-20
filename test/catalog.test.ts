@@ -179,6 +179,39 @@ test('support desk keeps the published starter and adds opt-in triage and resolu
   assert.match(html, /A draft does not count as sent/);
 });
 
+test('employee onboarding passes only the new hire record ID to a read-only readiness assistant', () => {
+  const entry = latest.find(item => item.slug === 'employee-onboarding');
+  assert.equal(entry?.version, '1.0.0');
+  const { resources } = entry.document;
+  const hires = resources.find(resource => resource.kind === 'table' && resource.key === 'hires');
+  assert.ok(hires?.fields);
+  for (const key of ['hire-ref', 'offer-ref', 'device-ref', 'access-role', 'offer-state', 'generation']) {
+    assert.ok(
+      hires.fields.some(candidate => candidate.key === key && candidate.kind === 'text' && candidate.required),
+      key,
+    );
+  }
+  const table = { kind: 'resource', resourceKind: 'table', key: 'hires' };
+  const agent = resources.find(resource => resource.key === 'employee-onboarding-assistant');
+  assert.equal(agent?.kind, 'agent');
+  assert.deepEqual(agent.scope, [{ table, permissions: ['table.row.read'] }]);
+  assert.deepEqual(agent.limits, agent.scope);
+  const workflow = resources.find(resource => resource.key === 'employee-onboarding-readiness');
+  assert.equal(workflow?.kind, 'workflow');
+  assert.equal(workflow.requestedState, 'saved');
+  assert.equal(workflow.sponsor, null);
+  assert.deepEqual(workflow.trigger, { kind: 'row', table, event: 'created' });
+  assert.deepEqual(workflow.steps, [
+    {
+      id: 'readiness',
+      kind: 'agent',
+      agent: { kind: 'resource', resourceKind: 'agent', key: agent.key },
+      prompt: { kind: 'input', path: ['recordId'] },
+      limits: agent.taskLimits,
+    },
+  ]);
+});
+
 test('deployment includes public JSON CORS and preview noindex headers', async () => {
   const headers = await built('_headers');
   for (const path of ['/catalog.json', '/packages/:slug/:version/package.json']) {

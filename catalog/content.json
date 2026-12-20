@@ -68,6 +68,30 @@
     ],
     "related": ["marketing-content", "support-desk"]
   },
+  "employee-onboarding": {
+    "title": "Employee Onboarding Package",
+    "outcome": "Plan what to check before a new hire starts.",
+    "description": "Plan first-day checks for HR records, access, equipment, finance setup and orientation in a TulipFarm sandbox. No invitations or spending.",
+    "introduction": "For each accepted offer, a read-only assistant lists the evidence needed to confirm first-day readiness. A device reference alone, for example, does not prove that the hire received the device.",
+    "audience": "For HR and IT teams rehearsing onboarding with fictional hires in a sandbox.",
+    "steps": [
+      "Install in a sandbox. The workflow starts saved and unsponsored. An authorized operator must sponsor and activate it before creating a hire to trigger a review.",
+      "Enter fictional hire, offer and device references. Use reader or editor for access and accepted, pending or withdrawn for the offer state. Enter generation as positive integer text, starting with 1.",
+      "Review the plan against sandbox evidence. Create a new row with a higher generation when the offer changes."
+    ],
+    "limitations": "The assistant reads Hires only. It cannot verify live systems, grant access, send invitations or spend money.",
+    "questions": [
+      {
+        "question": "What happens if the offer is pending or withdrawn?",
+        "answer": "The assistant reports the offer state and stops without planning onboarding."
+      },
+      {
+        "question": "Does an access approval prove the hire can sign in?",
+        "answer": "No. Check both the approval and whether the exact requested role is effective for this hire."
+      }
+    ],
+    "related": ["leave-management", "team-wiki"]
+  },
   "support-desk": {
     "title": "Open-Source Support Desk Package",
     "description": "Triage inbound tickets with opt-in automation, track named handoffs and independently review resolution evidence. No automatic replies or refunds.",
