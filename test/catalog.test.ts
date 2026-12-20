@@ -236,6 +236,42 @@ test('employee onboarding passes only the new hire record ID to a read-only read
   ]);
 });
 
+test('sales execution passes only the new opportunity ID to a read-only assistant', () => {
+  const entry = entries.find(item => item.slug === 'sales-execution' && item.version === '1.0.0');
+  assert.ok(entry);
+  const { resources } = entry.document;
+  const table = { kind: 'resource', resourceKind: 'table', key: 'opportunities' };
+  const opportunities = resources.find(resource => resource.kind === 'table' && resource.key === table.key);
+  assert.ok(opportunities?.fields);
+  const keys = ['lead-ref', 'buyer-ref', 'offer-ref', 'revision', 'cents', 'currency', 'terms', 'payment'];
+  for (const key of keys) {
+    assert.ok(
+      opportunities.fields.some(field => field.key === key && field.kind === 'text' && field.required),
+      key,
+    );
+  }
+  const agent = resources.find(resource => resource.key === 'sales-execution-assistant');
+  assert.equal(agent?.kind, 'agent');
+  assert.ok(agent.definition && 'tools' in agent.definition);
+  assert.deepEqual(agent.definition.tools, ['schema.inspect', 'rows.list', 'rows.get']);
+  assert.deepEqual(agent.scope, [{ table, permissions: ['table.row.read'] }]);
+  assert.deepEqual(agent.limits, agent.scope);
+  const workflow = resources.find(resource => resource.key === 'sales-execution-order');
+  assert.equal(workflow?.kind, 'workflow');
+  assert.equal(workflow.requestedState, 'saved');
+  assert.equal(workflow.sponsor, null);
+  assert.deepEqual(workflow.trigger, { kind: 'row', table, event: 'created' });
+  assert.deepEqual(workflow.steps, [
+    {
+      id: 'execute',
+      kind: 'agent',
+      agent: { kind: 'resource', resourceKind: 'agent', key: agent.key },
+      prompt: { kind: 'input', path: ['recordId'] },
+      limits: agent.taskLimits,
+    },
+  ]);
+});
+
 test('deployment includes public JSON CORS and preview noindex headers', async () => {
   const headers = await built('_headers');
   for (const path of ['/catalog.json', '/packages/:slug/:version/package.json']) {
