@@ -119,6 +119,38 @@ test('support desk keeps the published starter and adds opt-in triage and resolu
       return trigger.kind === 'row' && trigger.event === event;
     });
     assert.ok(workflow, event);
+    const steps = workflow.steps as Array<{
+      id: string;
+      kind: string;
+      when?: { left: { path: [string, { field: string }] }; op: string };
+      ifMet: string[];
+      otherwise: string[];
+      fields?: { value: { option: string } }[];
+    }>;
+    const fields =
+      event === 'created'
+        ? ['owner', 'executor', 'next-actor', 'backup', 'checkpoint']
+        : [
+            'case-result-ref',
+            'sent-message-ref',
+            'charge-ref',
+            'refund-minor-units',
+            'refund-currency',
+            'refund-approval-ref',
+            'refund-ledger-ref',
+          ];
+    let next = event === 'created' ? 'ready' : 'review_refund';
+    for (const field of fields.reverse()) {
+      const gate = steps.find(step => step.when?.op === 'not-empty' && step.when.left.path[1].field === field);
+      assert.ok(gate, field);
+      if (event === 'created') assert.deepEqual(gate.ifMet, [next]);
+      next = gate.id;
+      const fallback = steps.find(step => step.id === gate.otherwise[0]);
+      assert.ok(fallback && steps.filter(step => step.otherwise?.includes(fallback.id)).length === 1);
+      if (event === 'created') assert.equal(fallback.fields?.[0]?.value.option, 'blocked');
+      else assert.equal(fallback.kind, 'human');
+    }
+    if (event === 'created') assert.deepEqual(steps.find(step => step.id === 'route_routine')?.ifMet, [next]);
     return (workflow.steps as Array<{ kind: string }>).map(step => step.kind);
   };
   const triage = rowSteps('created');

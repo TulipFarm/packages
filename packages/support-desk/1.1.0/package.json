@@ -265,7 +265,7 @@
             "op": "eq",
             "right": { "kind": "option", "table": { "kind": "resource", "resourceKind": "table", "key": "tickets" }, "field": "route", "option": "routine" }
           },
-          "ifMet": ["ready"],
+          "ifMet": ["has_owner"],
           "otherwise": ["route_approval"]
         },
         {
@@ -278,6 +278,76 @@
           },
           "ifMet": ["waiting"],
           "otherwise": ["blocked"]
+        },
+        {
+          "id": "has_owner",
+          "kind": "condition",
+          "when": {"left":{"kind":"input","path":["values",{"field":"owner"}]},"op":"not-empty"},
+          "ifMet": ["has_executor"],
+          "otherwise": ["missing_owner"]
+        },
+        {
+          "id": "missing_owner",
+          "kind": "update-row",
+          "table": {"kind":"resource","resourceKind":"table","key":"tickets"},
+          "row": {"kind":"input","path":[]},
+          "fields": [{"field":"status","value":{"kind":"option","table":{"kind":"resource","resourceKind":"table","key":"tickets"},"field":"status","option":"blocked"}}]
+        },
+        {
+          "id": "has_executor",
+          "kind": "condition",
+          "when": {"left":{"kind":"input","path":["values",{"field":"executor"}]},"op":"not-empty"},
+          "ifMet": ["has_next_actor"],
+          "otherwise": ["missing_executor"]
+        },
+        {
+          "id": "missing_executor",
+          "kind": "update-row",
+          "table": {"kind":"resource","resourceKind":"table","key":"tickets"},
+          "row": {"kind":"input","path":[]},
+          "fields": [{"field":"status","value":{"kind":"option","table":{"kind":"resource","resourceKind":"table","key":"tickets"},"field":"status","option":"blocked"}}]
+        },
+        {
+          "id": "has_next_actor",
+          "kind": "condition",
+          "when": {"left":{"kind":"input","path":["values",{"field":"next-actor"}]},"op":"not-empty"},
+          "ifMet": ["has_backup"],
+          "otherwise": ["missing_next_actor"]
+        },
+        {
+          "id": "missing_next_actor",
+          "kind": "update-row",
+          "table": {"kind":"resource","resourceKind":"table","key":"tickets"},
+          "row": {"kind":"input","path":[]},
+          "fields": [{"field":"status","value":{"kind":"option","table":{"kind":"resource","resourceKind":"table","key":"tickets"},"field":"status","option":"blocked"}}]
+        },
+        {
+          "id": "has_backup",
+          "kind": "condition",
+          "when": {"left":{"kind":"input","path":["values",{"field":"backup"}]},"op":"not-empty"},
+          "ifMet": ["has_checkpoint"],
+          "otherwise": ["missing_backup"]
+        },
+        {
+          "id": "missing_backup",
+          "kind": "update-row",
+          "table": {"kind":"resource","resourceKind":"table","key":"tickets"},
+          "row": {"kind":"input","path":[]},
+          "fields": [{"field":"status","value":{"kind":"option","table":{"kind":"resource","resourceKind":"table","key":"tickets"},"field":"status","option":"blocked"}}]
+        },
+        {
+          "id": "has_checkpoint",
+          "kind": "condition",
+          "when": {"left":{"kind":"input","path":["values",{"field":"checkpoint"}]},"op":"not-empty"},
+          "ifMet": ["ready"],
+          "otherwise": ["missing_checkpoint"]
+        },
+        {
+          "id": "missing_checkpoint",
+          "kind": "update-row",
+          "table": {"kind":"resource","resourceKind":"table","key":"tickets"},
+          "row": {"kind":"input","path":[]},
+          "fields": [{"field":"status","value":{"kind":"option","table":{"kind":"resource","resourceKind":"table","key":"tickets"},"field":"status","option":"blocked"}}]
         },
         {
           "id": "ready",
@@ -351,14 +421,14 @@
           "kind": "condition",
           "when": { "left": { "kind": "input", "path": ["values", { "field": "case-result-ref" }] }, "op": "not-empty" },
           "ifMet": ["message_readback"],
-          "otherwise": []
+          "otherwise": ["missing_case_readback"]
         },
         {
           "id": "message_readback",
           "kind": "condition",
           "when": { "left": { "kind": "input", "path": ["values", { "field": "sent-message-ref" }] }, "op": "not-empty" },
           "ifMet": ["no_refund"],
-          "otherwise": []
+          "otherwise": ["missing_message_readback"]
         },
         {
           "id": "no_refund",
@@ -376,35 +446,35 @@
           "kind": "condition",
           "when": { "left": { "kind": "input", "path": ["values", { "field": "charge-ref" }] }, "op": "not-empty" },
           "ifMet": ["refund_amount"],
-          "otherwise": []
+          "otherwise": ["missing_refund_charge"]
         },
         {
           "id": "refund_amount",
           "kind": "condition",
           "when": { "left": { "kind": "input", "path": ["values", { "field": "refund-minor-units" }] }, "op": "not-empty" },
           "ifMet": ["currency"],
-          "otherwise": []
+          "otherwise": ["missing_refund_amount"]
         },
         {
           "id": "currency",
           "kind": "condition",
           "when": { "left": { "kind": "input", "path": ["values", { "field": "refund-currency" }] }, "op": "not-empty" },
           "ifMet": ["finance_approval"],
-          "otherwise": []
+          "otherwise": ["missing_currency"]
         },
         {
           "id": "finance_approval",
           "kind": "condition",
           "when": { "left": { "kind": "input", "path": ["values", { "field": "refund-approval-ref" }] }, "op": "not-empty" },
           "ifMet": ["refund_readback"],
-          "otherwise": []
+          "otherwise": ["missing_finance_approval"]
         },
         {
           "id": "refund_readback",
           "kind": "condition",
           "when": { "left": { "kind": "input", "path": ["values", { "field": "refund-ledger-ref" }] }, "op": "not-empty" },
           "ifMet": ["review_refund"],
-          "otherwise": []
+          "otherwise": ["missing_refund_readback"]
         },
         {
           "id": "review_routine",
@@ -416,6 +486,48 @@
           "id": "review_refund",
           "kind": "human",
           "prompt": "Independently read back the current finance approval and payment ledger. Check that the positive refund amount, currency and charge on the ticket match both the approval and exactly one posted refund under the recorded operation. That refund must precede the case resolution and final confirmation. Check the current resolved case and actual sent history for exactly one final confirmation to the original customer on the original case and thread. A draft, queued message or acknowledgment is not sent. If the ticket, its references or the policy changed since this run started, or evidence is missing or conflicts, do not verify or replay anything. Respond with verified: true and the observed source IDs, targets, actors, operation references, states, timestamps and applicable revisions only if all checks pass. Otherwise respond with verified: false, the blocker and the named person and deadline for reconciliation.",
+          "timeoutSeconds": 3600
+        },
+        {
+          "id": "missing_case_readback",
+          "kind": "human",
+          "prompt": "Resolution blocked. Missing evidence: Resolved case readback reference. Record verified: false, the responsible person and the reconciliation deadline. Do not repeat any action. Request a new review after supplying the evidence.",
+          "timeoutSeconds": 3600
+        },
+        {
+          "id": "missing_message_readback",
+          "kind": "human",
+          "prompt": "Resolution blocked. Missing evidence: Sent message record ID. Record verified: false, the responsible person and the reconciliation deadline. Do not repeat any action. Request a new review after supplying the evidence.",
+          "timeoutSeconds": 3600
+        },
+        {
+          "id": "missing_refund_charge",
+          "kind": "human",
+          "prompt": "Resolution blocked. Missing evidence: Charge to refund. Record verified: false, the responsible person and the reconciliation deadline. Do not repeat any action. Request a new review after supplying the evidence.",
+          "timeoutSeconds": 3600
+        },
+        {
+          "id": "missing_refund_amount",
+          "kind": "human",
+          "prompt": "Resolution blocked. Missing evidence: Refund amount in minor units. Record verified: false, the responsible person and the reconciliation deadline. Do not repeat any action. Request a new review after supplying the evidence.",
+          "timeoutSeconds": 3600
+        },
+        {
+          "id": "missing_currency",
+          "kind": "human",
+          "prompt": "Resolution blocked. Missing evidence: Refund currency. Record verified: false, the responsible person and the reconciliation deadline. Do not repeat any action. Request a new review after supplying the evidence.",
+          "timeoutSeconds": 3600
+        },
+        {
+          "id": "missing_finance_approval",
+          "kind": "human",
+          "prompt": "Resolution blocked. Missing evidence: Finance approval record ID. Record verified: false, the responsible person and the reconciliation deadline. Do not repeat any action. Request a new review after supplying the evidence.",
+          "timeoutSeconds": 3600
+        },
+        {
+          "id": "missing_refund_readback",
+          "kind": "human",
+          "prompt": "Resolution blocked. Missing evidence: Posted refund record ID. Record verified: false, the responsible person and the reconciliation deadline. Do not repeat any action. Request a new review after supplying the evidence.",
           "timeoutSeconds": 3600
         }
       ],
