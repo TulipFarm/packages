@@ -11,6 +11,17 @@
     ]
   },
   {
+    "slug": "sales-assistant",
+    "version": "1.0.0",
+    "category": "Sales",
+    "tags": ["leads", "follow-up", "drafts"],
+    "useCases": [
+      "Find overdue follow-ups",
+      "Suggest a message based on lead notes",
+      "Approve a draft without sending email"
+    ]
+  },
+  {
     "slug": "sales-crm",
     "version": "1.0.0",
     "category": "Sales",
