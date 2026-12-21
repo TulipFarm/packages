@@ -22,6 +22,17 @@
     ]
   },
   {
+    "slug": "sales-execution",
+    "version": "1.0.0",
+    "category": "Sales",
+    "tags": ["proposals", "approvals", "orders"],
+    "useCases": [
+      "Qualify an inbound lead and draft an exact proposal",
+      "Check required approvals before buyer acceptance",
+      "Match the CRM order and check delivery and finance acknowledgments"
+    ]
+  },
+  {
     "slug": "sales-crm",
     "version": "1.0.0",
     "category": "Sales",

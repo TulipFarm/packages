@@ -69,6 +69,30 @@
     ],
     "related": ["sales-crm", "lead-qualification"]
   },
+  "sales-execution": {
+    "title": "Sales Execution Package",
+    "outcome": "Rehearse a sale from inbound lead to order handoff.",
+    "description": "Plan proposal approvals, buyer acceptance and CRM order checks in a local simulator. Check that delivery and finance both acknowledge the order.",
+    "introduction": "A read-only assistant helps you qualify a fictional lead and draft a proposal using the exact price, currency and terms on the opportunity. It lists the evidence needed at each step.",
+    "audience": "For sales teams practicing order handoffs with delivery and finance in a sandbox.",
+    "steps": [
+      "Install in a sandbox. The workflow starts saved and unsponsored. An authorized operator must sponsor and activate it before a new opportunity can trigger a review.",
+      "Create a Sales opportunities row with fictional lead, buyer and offer references. Enter the revision and amount in cents as positive integers, a three-letter currency code, contract terms and payment terms.",
+      "Check all required pricing, legal and finance approvals before buyer acceptance. Match the CRM order to the accepted revision, then check both teams’ acknowledgments in the local simulator."
+    ],
+    "limitations": "The assistant reads Sales opportunities only. It cannot create orders, send live messages, process payments or take customer actions.",
+    "questions": [
+      {
+        "question": "When are handoffs and acknowledgments due?",
+        "answer": "Delivery and finance must both receive and acknowledge the order within five minutes of order creation."
+      },
+      {
+        "question": "Can I retry after a timeout?",
+        "answer": "A timeout alone is not enough. Confirm the first attempt did not execute and recheck all approvals. Retry only once, with the same operation and terms, within five minutes of the first attempt."
+      }
+    ],
+    "related": ["lead-qualification", "sales-crm"]
+  },
   "sales-crm": {
     "title": "Sales CRM Package",
     "description": "Explore an open-source sales CRM package with accounts, opportunities and activity records, plus a read-only deal assistant and a manual review workflow.",
