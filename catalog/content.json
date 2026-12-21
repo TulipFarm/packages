@@ -84,11 +84,11 @@
     "questions": [
       {
         "question": "When are handoffs and acknowledgments due?",
-        "answer": "Both handoffs are due within five minutes of order creation. Delivery and finance each have five minutes from their own handoff to acknowledge the order."
+        "answer": "Delivery and finance must both receive and acknowledge the order within five minutes of order creation."
       },
       {
         "question": "Can I retry after a timeout?",
-        "answer": "A timeout alone is not enough. Retry only if the simulator confirms the first attempt did not execute. Allow two attempts total within the original window."
+        "answer": "A timeout alone is not enough. Confirm the first attempt did not execute and recheck all approvals. Retry only once, with the same operation and terms, within five minutes of the first attempt."
       }
     ],
     "related": ["lead-qualification", "sales-crm"]
