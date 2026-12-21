@@ -1274,5 +1274,27 @@
       "Get approval for refunds over the limit",
       "Keep an audit trail of every refund decision"
     ]
+  },
+  {
+    "slug": "marketing-campaign",
+    "version": "1.0.0",
+    "category": "Marketing",
+    "tags": ["newsletter", "attribution", "approvals"],
+    "useCases": [
+      "Match the claim and opted-in audience to the approved brief",
+      "Reserve the budget before publishing and reconcile spend",
+      "Attribute a qualified signup within ten minutes and verify sales acceptance"
+    ]
+  },
+  {
+    "slug": "software-delivery",
+    "version": "1.0.0",
+    "category": "Product & engineering",
+    "tags": ["review", "checks", "staging"],
+    "useCases": [
+      "Check the accepted work item and independent revision review",
+      "Require passing checks and merge approval for the exact revision",
+      "Verify the approved build against the acceptance criteria on staging"
+    ]
   }
 ]

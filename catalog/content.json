@@ -2838,5 +2838,53 @@
       }
     ],
     "related": ["support-desk", "sla-ticket-desk"]
+  },
+  "marketing-campaign": {
+    "title": "Marketing campaign Package",
+    "outcome": "Attribute a qualified signup within ten minutes and verify sales acceptance.",
+    "description": "Rehearse a newsletter campaign from budget approval to an accepted sales lead in a local simulator. No live sends or spending.",
+    "introduction": "The read-only assistant reviews a Campaign publication briefs row and identifies missing evidence. Only a separately bound local simulator can rehearse the workflow.",
+    "audience": "For marketing and sales teams practicing qualified lead handoffs.",
+    "steps": [
+      "Install in a sandbox. Sponsor and activate the saved workflow.",
+      "Create a fictional row in Campaign publication briefs with these fields: brief, channel, audience, claim, currency, cents, metric.",
+      "Attribute a qualified signup within ten minutes and verify sales acceptance."
+    ],
+    "limitations": "Rehearse a newsletter campaign from budget approval to an accepted sales lead in a local simulator. No live sends or spending.",
+    "questions": [
+      {
+        "question": "Does installation start the workflow?",
+        "answer": "No. A sponsor must enable it before new rows trigger a run."
+      },
+      {
+        "question": "What if a receipt is missing?",
+        "answer": "Check the simulator before retrying. A missing reply does not prove an operation failed."
+      }
+    ],
+    "related": ["marketing-content", "lead-qualification"]
+  },
+  "software-delivery": {
+    "title": "Software delivery Package",
+    "outcome": "Verify the approved build against the acceptance criteria on staging.",
+    "description": "Rehearse a reviewed change from accepted criteria through staging verification in a local simulator. No live repository or production actions.",
+    "introduction": "The read-only assistant reviews a Staging change requests row and identifies missing evidence. Only a separately bound local simulator can rehearse the workflow.",
+    "audience": "For engineering teams practicing reviewed releases to staging.",
+    "steps": [
+      "Install in a sandbox. Sponsor and activate the saved workflow.",
+      "Create a fictional row in Staging change requests with these fields: item, repository, criteria, environment.",
+      "Verify the approved build against the acceptance criteria on staging."
+    ],
+    "limitations": "Rehearse a reviewed change from accepted criteria through staging verification in a local simulator. No live repository or production actions.",
+    "questions": [
+      {
+        "question": "Does installation start the workflow?",
+        "answer": "No. A sponsor must enable it before new rows trigger a run."
+      },
+      {
+        "question": "What if a receipt is missing?",
+        "answer": "Check the simulator before retrying. A missing reply does not prove an operation failed."
+      }
+    ],
+    "related": ["sprint-issue-tracker", "known-issues"]
   }
 }
