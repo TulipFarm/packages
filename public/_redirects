@@ -1,3 +1,6 @@
+# This package was renamed.
+/packages/invoice-collections/ /packages/bill-collections/ 301
+/packages/invoice-collections /packages/bill-collections/ 301
 # Package pages moved from /packages/<slug>/<version>/ to /packages/<slug>/.
 # Versioned JSON stays at /packages/<slug>/<version>/package.json.
 /packages/:slug/:version/ /packages/:slug/ 301

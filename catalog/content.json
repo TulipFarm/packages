@@ -317,20 +317,20 @@
   "client-retainers": {
     "title": "Client Retainers and Billing",
     "outcome": "Deliver client work and bill every hour.",
-    "description": "Deliver client work and bill every hour in TulipFarm, with clients, retainers, timesheets and invoices, plus overdue invoice and renewal automations.",
-    "introduction": "Client Retainers and Billing connects an agency’s clients, client projects and retainers with timesheets, invoices, team capacity and project updates. New time entries are marked unbilled, sent invoices are marked overdue the morning after they fall due, active retainers are marked renewal due 30 days before they renew, and at-risk projects ask the account lead to agree a recovery plan.",
+    "description": "Deliver client work and bill every hour in TulipFarm, with clients, retainers, timesheets and bills, plus overdue bill and renewal automations.",
+    "introduction": "Client Retainers and Billing connects an agency’s clients, client projects and retainers with timesheets, bills, team capacity and project updates. New time entries are marked unbilled, sent bills are marked overdue the morning after they fall due, active retainers are marked renewal due 30 days before they renew, and at-risk projects ask the account lead to agree a recovery plan.",
     "audience": "For agencies and consultancies that want delivery, time and billing in one editable place. It follows the shape of Productive, Scoro and Teamwork, but it is an independent package, not an integration with those products.",
     "steps": [
       "After installation, replace the example clients, projects and retainers with your own.",
-      "Log time against client projects. Entries without a billing status are marked unbilled so they are picked up at invoice time.",
-      "Record invoices with due dates and keep project health current. Marking a project at risk logs an update and asks the account lead for a recovery plan.",
-      "Start the review workflow to ask the read-only assistant about budget burn, unbilled time or overdue invoices."
+      "Log time against client projects. Entries without a billing status are marked unbilled so they are picked up when you next bill.",
+      "Record bills with due dates and keep project health current. Marking a project at risk logs an update and asks the account lead for a recovery plan.",
+      "Start the review workflow to ask the read-only assistant about budget burn, unbilled time or overdue bills."
     ],
-    "limitations": "There is no timer, payment processing or accounting sync. Invoices are records, not issued documents. The assistant cannot change budgets, send invoices or contact clients.",
+    "limitations": "There is no timer, payment processing or accounting sync. Bills are records, not issued documents. The assistant cannot change budgets, send bills or contact clients.",
     "questions": [
       {
-        "question": "Does the package send invoices to clients?",
-        "answer": "No. Invoices are records for tracking amounts and due dates. Issue and collect them through your accounting tool."
+        "question": "Does the package send bills to clients?",
+        "answer": "No. Bills are records for tracking amounts and due dates. Issue and collect them through your accounting tool."
       },
       {
         "question": "Can the assistant approve a budget change?",
@@ -568,15 +568,15 @@
     "title": "Client Change Requests",
     "outcome": "Agree every scope change in writing before the work starts.",
     "description": "Agree every scope change in writing in TulipFarm: client change requests, approvals and an approved change log, with automations that ask for sign-off.",
-    "introduction": "Client Change Requests logs each scope, timeline or budget change a client asks for against its project, with an hours and cost estimate. New requests are set to submitted, requests awaiting approval ask the project lead to get the client’s written decision, and approved requests are added to the approved change log marked to invoice.",
+    "introduction": "Client Change Requests logs each scope, timeline or budget change a client asks for against its project, with an hours and cost estimate. New requests are set to submitted, requests awaiting approval ask the project lead to get the client’s written decision, and approved requests are added to the approved change log marked to bill.",
     "audience": "For agency project and account leads who want scope creep visible, estimated and approved before anyone starts the extra work.",
     "steps": [
       "After installation, replace the example project with your own and add the change requests already in flight.",
       "Log each client request, then add an estimate and move it to awaiting approval.",
-      "Record the client’s decision by setting the request to approved or rejected. Approved changes appear in the log to invoice.",
+      "Record the client’s decision by setting the request to approved or rejected. Approved changes appear in the log to bill.",
       "Start the review workflow to ask the read-only assistant what is pending and how much scope has been added."
     ],
-    "limitations": "The package does not send emails or messages, and it does not connect to other tools. Estimates are entered by people, and the package does not create invoices or update budgets. The assistant reads records and cannot change them.",
+    "limitations": "The package does not send emails or messages, and it does not connect to other tools. Estimates are entered by people, and the package does not create bills or update budgets. The assistant reads records and cannot change them.",
     "questions": [
       {
         "question": "Does the client approve inside TulipFarm?",
@@ -726,7 +726,7 @@
       "Set it to sent to ask for sign-off, then to signed and active. Statements ending within thirty days are flagged.",
       "Start the review workflow to ask the read-only assistant what is outstanding on a statement."
     ],
-    "limitations": "The package does not send emails or messages, and it does not connect to other tools. It does not collect e-signatures or create invoices; people record sign-off and billing. The assistant reads records and cannot change them.",
+    "limitations": "The package does not send emails or messages, and it does not connect to other tools. It does not collect e-signatures or create bills; people record sign-off and billing. The assistant reads records and cannot change them.",
     "questions": [
       {
         "question": "Does it collect signatures?",
@@ -864,19 +864,19 @@
     ],
     "related": ["bills-payable", "budget-tracking"]
   },
-  "invoice-collections": {
-    "title": "Invoice Collections",
-    "outcome": "Get paid on time and chase overdue invoices consistently.",
-    "description": "Get paid on time in TulipFarm: invoice collections with reminders, plus automations that flag overdue invoices and route disputes to the owner.",
-    "introduction": "Invoice Collections keeps your billing customers, the invoices they owe and a log of collection reminders. Unpaid invoices are marked overdue the morning after their due date, an invoice marked overdue adds a first reminder to send, and a disputed invoice asks the account owner to resolve it with the customer.",
-    "audience": "For founders, finance and operations staff who invoice customers and need a simple, shared view of who owes what and who has been chased.",
+  "bill-collections": {
+    "title": "Bill Collections",
+    "outcome": "Get paid on time and chase overdue bills consistently.",
+    "description": "Get paid on time in TulipFarm: bill collections with reminders, plus automations that flag overdue bills and route disputes to the owner.",
+    "introduction": "Bill Collections keeps your billing customers, the bills they owe and a log of collection reminders. Unpaid bills are marked overdue the morning after their due date, a bill marked overdue adds a first reminder to send, and a disputed bill asks the account owner to resolve it with the customer.",
+    "audience": "For founders, finance and operations staff who bill customers and need a simple, shared view of who owes what and who has been chased.",
     "steps": [
-      "After installation, replace the example customers and invoices and set the team timezone used by the overdue flag.",
-      "Record each invoice with its amount and due date when you send it from your accounting tool.",
-      "Send reminders yourself and update their status. New overdue invoices get a first reminder record.",
-      "Start the review workflow to ask the read-only assistant which invoices to chase first."
+      "After installation, replace the example customers and bills and set the team timezone used by the overdue flag.",
+      "Record each bill with its amount and due date when you send it from your accounting tool.",
+      "Send reminders yourself and update their status. New overdue bills get a first reminder record.",
+      "Start the review workflow to ask the read-only assistant which bills to chase first."
     ],
-    "limitations": "The package does not create or send invoices, take payments or sync with accounting software. It is an independent package. The assistant reads records and cannot change them.",
+    "limitations": "The package does not create or send bills, take payments or sync with accounting software. It is an independent package. The assistant reads records and cannot change them.",
     "questions": [
       {
         "question": "Does it send reminder emails?",
@@ -1012,7 +1012,7 @@
         "answer": "No. It reads the package tables, cites the rows behind each finding and marks unknowns. The finance lead decides which actions to take and makes any record changes."
       }
     ],
-    "related": ["invoice-collections", "bills-payable"]
+    "related": ["bill-collections", "bills-payable"]
   },
   "month-end-close": {
     "title": "Month-end Close Checklist",
@@ -1037,7 +1037,7 @@
         "answer": "No. It reads the package tables, cites the rows behind each finding and marks unknowns. The controller decides sign-off and makes any record changes."
       }
     ],
-    "related": ["bills-payable", "invoice-collections"]
+    "related": ["bills-payable", "bill-collections"]
   },
   "real-estate-listings": {
     "title": "Property Listings and Showings",
@@ -1276,7 +1276,7 @@
       "Move jobs through their statuses. When a job is completed, a follow-up call is added for the customer.",
       "Start the review workflow to ask the read-only assistant which jobs are late, waiting on parts or missing a call."
     ],
-    "limitations": "The package does not plan routes, track technician locations, text customers or raise invoices, and it connects to no other tools. The assistant reads records and cannot change them.",
+    "limitations": "The package does not plan routes, track technician locations, text customers or raise bills, and it connects to no other tools. The assistant reads records and cannot change them.",
     "questions": [
       {
         "question": "Can technicians update jobs from the field?",
