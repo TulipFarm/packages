@@ -133,12 +133,12 @@
   },
   {
     "slug": "client-retainers",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Agency & client services",
-    "tags": ["agency", "psa", "timesheets", "invoicing", "productive-alternative"],
+    "tags": ["agency", "psa", "timesheets", "billing", "productive-alternative"],
     "useCases": [
-      "Track client projects, retainers, time and invoices in one place",
-      "Flag overdue invoices and at-risk projects automatically",
+      "Track client projects, retainers, time and bills in one place",
+      "Flag overdue bills and at-risk projects automatically",
       "Review project budgets, utilisation and retainer burn with evidence"
     ]
   },
@@ -177,7 +177,7 @@
   },
   {
     "slug": "sla-ticket-desk",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Support & success",
     "tags": ["help-desk", "tickets", "sla", "zendesk-alternative", "freshdesk-alternative"],
     "useCases": [
@@ -265,7 +265,7 @@
   },
   {
     "slug": "change-requests",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Agency & client services",
     "tags": ["change-requests", "scope", "approvals", "agency"],
     "useCases": [
@@ -386,7 +386,7 @@
   },
   {
     "slug": "statements-of-work",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Agency & client services",
     "tags": ["sow", "contracts", "milestones", "agency"],
     "useCases": [
@@ -408,7 +408,7 @@
   },
   {
     "slug": "budget-tracking",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Finance",
     "tags": ["budgeting", "variance", "cost-centers", "spend"],
     "useCases": [
@@ -419,7 +419,7 @@
   },
   {
     "slug": "cash-forecast",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Finance",
     "tags": ["cash-flow", "forecasting", "treasury", "runway"],
     "useCases": [
@@ -451,14 +451,14 @@
     ]
   },
   {
-    "slug": "invoice-collections",
+    "slug": "bill-collections",
     "version": "1.0.0",
     "category": "Finance",
-    "tags": ["accounts-receivable", "invoices", "collections", "cash"],
+    "tags": ["accounts-receivable", "bills", "collections", "cash"],
     "useCases": [
-      "Get paid faster on overdue invoices",
+      "Get paid faster on overdue bills",
       "Keep a record of every reminder sent",
-      "Resolve invoice disputes before they age"
+      "Resolve bill disputes before they age"
     ]
   },
   {
@@ -590,7 +590,7 @@
     "useCases": [
       "Keep every event task, vendor and cost in one place",
       "Catch overdue planning tasks before event day",
-      "Spot budget lines running over before invoices arrive"
+      "Spot budget lines running over before bills arrive"
     ]
   },
   {
@@ -683,7 +683,7 @@
   },
   {
     "slug": "security-awareness",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "IT & security",
     "tags": ["security-training", "phishing", "awareness", "compliance"],
     "useCases": [
@@ -815,7 +815,7 @@
   },
   {
     "slug": "market-research",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Marketing",
     "tags": ["market-research", "customer-insights", "competitive-analysis", "evidence"],
     "useCases": [
@@ -826,7 +826,7 @@
   },
   {
     "slug": "product-launch-gtm",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Marketing",
     "tags": ["product-launch", "go-to-market", "launch-readiness", "marketing"],
     "useCases": [
@@ -837,7 +837,7 @@
   },
   {
     "slug": "seo-keyword-plan",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Marketing",
     "tags": ["seo", "keyword-research", "content-planning", "rankings"],
     "useCases": [
@@ -914,7 +914,7 @@
   },
   {
     "slug": "okr-goals",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Operations",
     "tags": ["okrs", "goals", "check-ins", "planning"],
     "useCases": [
@@ -1079,7 +1079,7 @@
   },
   {
     "slug": "prd-specs",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Product & engineering",
     "tags": ["prd", "product-specs", "requirements", "decisions"],
     "useCases": [
@@ -1101,7 +1101,7 @@
   },
   {
     "slug": "tech-debt-register",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Product & engineering",
     "tags": ["tech-debt", "engineering", "architecture", "planning"],
     "useCases": [
@@ -1222,7 +1222,7 @@
   },
   {
     "slug": "feature-requests",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Support & success",
     "tags": ["feature-requests", "customer-feedback", "product-input", "voice-of-customer"],
     "useCases": [
@@ -1244,7 +1244,7 @@
   },
   {
     "slug": "known-issues",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "Support & success",
     "tags": ["known-issues", "outages", "status-updates", "customer-communication"],
     "useCases": [
